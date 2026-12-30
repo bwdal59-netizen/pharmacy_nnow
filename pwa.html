@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>صيدلية الآن - أدوية مستوردة أصلية</title>
+    <meta name="theme-color" content="#059669">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="صيدلية الآن">
+    <link id="manifest-link" rel="manifest">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldMed: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        skyMed: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 260px, #f1f5f9 100%);
+            min-height: 100vh;
+            padding-bottom: 5.5rem;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- الشريط العلوي الثابت -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- الشعار والاسم -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-sky-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-extrabold text-emerald-900 truncate">صيدلية الآن</h1>
+                    <p class="text-[11px] text-sky-700 font-semibold truncate">أدوية مستوردة أصلية • @pharmacy_now</p>
+                </div>
+            </div>
+
+            <!-- أزرار التثبيت والتواصل السريع -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="header-install-btn" type="button" onclick="triggerInstall()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span id="header-install-label">تثبيت</span>
+                </button>
+                <button type="button" onclick="openTelegramModal('مرحباً صيدلية الآن، أود الاستفسار عن توفر الأدوية المستوردة.')" class="flex items-center gap-1 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-2 rounded-xl text-xs font-bold transition active:scale-95">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                    <span class="hidden sm:inline">تلجرام</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+
+        <!-- بانر ترحيبي وتثبيت التطبيق -->
+        <section id="install-banner" class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-emerald-600 via-emerald-500 to-sky-600 text-white p-5 sm:p-6 shadow-lg">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold">
+                        قائمة مستودع الحكمة الرسمية • 42 صنفاً
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
+                        اطلب أدويتك المستوردة بسهولة وأمان
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emerald-50 max-w-2xl">
+                        جميع الأسعار معروضة بالليرة السورية (ل.س). ثبّت تطبيق صيدلية الآن على هاتفك للوصول السريع، أو أرسل طلبك مباشرة إلى <strong class="underline">@pharmacy_now</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="triggerInstall()" class="bg-white text-emerald-700 hover:bg-emerald-50 px-4 py-2.5 rounded-2xl text-sm font-extrabold shadow transition active:scale-95">
+                        تثبيت على الجوال
+                    </button>
+                    <button type="button" onclick="switchTab('rx')" class="bg-sky-900/40 hover:bg-sky-900/60 border border-white/30 text-white px-4 py-2.5 rounded-2xl text-sm font-bold transition active:scale-95">
+                        رفع وصفة طبية
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- تبويب المتجر والبحث -->
+        <div id="view-home" class="space-y-4">
+            <!-- شريط البحث -->
+            <div id="search-container" class="relative">
+                <input
+                    id="search-input"
+                    type="text"
+                    oninput="handleSearch(this.value)"
+                    placeholder="ابحث باسم الدواء، بلد المنشأ (ألمانيا، فرنسا، سويسرا...) أو الفئة..."
+                    class="w-full bg-white border border-emerald-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 rounded-2xl py-3.5 pr-11 pl-10 text-sm font-semibold shadow-sm outline-none transition"
+                >
+                <svg class="w-5 h-5 text-emerald-600 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                </svg>
+                <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-2 py-1 rounded-lg bg-slate-100">
+                    مسح
+                </button>
+            </div>
+
+            <!-- شريط التصنيفات -->
+            <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- شريط عدد النتائج -->
+            <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 px-1">
+                <span id="results-count" class="font-bold text-emerald-900">جاري تحميل الأصناف...</span>
+                <span class="text-sky-700 font-semibold">الأسعار بالليرة السورية (ل.س)</span>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- تبويب رفع الوصفة الطبية -->
+        <section id="view-rx" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-emerald-100 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-emerald-900">إرسال وصفة طبية</h2>
+                        <p class="text-xs text-slate-500">اختر صورة الوصفة ثم انسخ التفاصيل وأرسلها مباشرة إلى @pharmacy_now</p>
+                    </div>
+                </div>
+
+                <label class="block cursor-pointer border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/50 rounded-2xl p-6 text-center transition">
+                    <input id="rx-file-input" type="file" accept="image/*" onchange="handleRxFileChange(event)" class="hidden">
+                    <div id="rx-placeholder" class="space-y-1.5">
+                        <p class="text-sm font-bold text-emerald-800">اضغط لاختيار صورة الوصفة الطبية</p>
+                        <p class="text-xs text-slate-500">JPG, PNG, WEBP</p>
+                    </div>
+                    <img id="rx-preview-img" src="" alt="معاينة الوصفة" class="hidden max-h-60 mx-auto rounded-xl object-contain shadow">
+                </label>
+
+                <textarea id="rx-notes" rows="3" placeholder="ملاحظات إضافية (المدينة، رقم التواصل، أو أية تعليمات...)" class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 rounded-2xl p-3.5 text-sm outline-none"></textarea>
+
+                <button type="button" onclick="submitPrescription()" class="w-full bg-gradient-to-l from-sky-600 to-emerald-600 hover:opacity-95 text-white font-extrabold py-3.5 rounded-2xl shadow-md transition active:scale-[0.99]">
+                    إرسال الوصفة عبر تلجرام (@pharmacy_now)
+                </button>
+            </div>
+        </section>
+
+        <!-- تبويب السلة -->
+        <section id="view-cart" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-emerald-100 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold text-emerald-900">سلة الطلبات</h2>
+                    <button id="clear-cart-btn" type="button" onclick="clearCart()" class="hidden text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-xl transition">
+                        إفراغ السلة
+                    </button>
+                </div>
+
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <div id="cart-summary" class="hidden border-t border-slate-100 pt-4 space-y-3">
+                    <div class="flex items-center justify-between text-base font-extrabold text-emerald-900">
+                        <span>الإجمالي التقريبي:</span>
+                        <span id="cart-total-price">0 ل.س</span>
+                    </div>
+                    <button type="button" onclick="checkoutViaTelegram()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3.5 rounded-2xl shadow-md transition active:scale-[0.99]">
+                        إرسال الطلب إلى تلجرام (@pharmacy_now)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي الثابت -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-emerald-100 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+            <button id="nav-home" type="button" onclick="switchTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-emerald-700 bg-emerald-50 font-extrabold text-xs transition">
+                <span>الأدوية</span>
+            </button>
+            <button id="nav-rx" type="button" onclick="switchTab('rx')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-50 font-bold text-xs transition">
+                <span>الوصفة</span>
+            </button>
+            <button id="nav-cart" type="button" onclick="switchTab('cart')" class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-50 font-bold text-xs transition">
+                <span>السلة</span>
+                <span id="cart-badge" class="hidden absolute top-1 left-6 bg-emerald-600 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- نافذة تأكيد تلجرام -->
+    <div id="tg-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'tg-confirm-modal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-emerald-900">جاهز للإرسال على تلجرام</h3>
+                <button type="button" onclick="closeTelegramModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1 rounded-lg bg-slate-100">إغلاق</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                تم نسخ نص الطلب/الرسالة تلقائياً إلى الحافظة. اضغط على الزر أدناه لفتح محادثة <strong class="text-sky-700">@pharmacy_now</strong> ثم الصق الرسالة وأرسلها.
+            </p>
+            <pre id="tg-message-preview" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-700 whitespace-pre-wrap max-h-48 overflow-y-auto font-sans"></pre>
+            <div class="flex items-center gap-2.5">
+                <a id="tg-open-link-btn" href="https://t.me/pharmacy_now" target="_blank" rel="noopener noreferrer" onclick="closeTelegramModal()" class="flex-1 text-center bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3 rounded-2xl text-sm shadow transition">
+                    فتح @pharmacy_now
+                </a>
+                <button type="button" onclick="closeTelegramModal()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    تم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة دليل التثبيت -->
+    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'install-modal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-emerald-900">تثبيت صيدلية الآن على الجوال</h3>
+                <button type="button" onclick="closeInstallModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1 rounded-lg bg-slate-100">إغلاق</button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+                    <p class="font-extrabold text-emerald-900 mb-1">أندرويد (Chrome):</p>
+                    <p>افتح قائمة المتصفح (⋮) ثم اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100">
+                    <p class="font-extrabold text-sky-900 mb-1">آيفون (Safari):</p>
+                    <p>اضغط على زر المشاركة (↑) في الأسفل ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeInstallModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-2xl text-sm transition">
+                فهمت
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div id="toast" class="fixed bottom-20 inset-x-0 z-50 flex justify-center px-4 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div id="toast-message" class="bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl"></div>
+    </div>
+
+    <script>
+        // تهيئة Manifest ديناميكي بأيقونات SVG مدمجة لـ PWA
+        (function initManifest() {
+            try {
+                const link = document.getElementById('manifest-link');
+                if (!link) return;
+                const svgIcon = encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+                    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+                    '<stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#0284c7"/>' +
+                    '</linearGradient></defs>' +
+                    '<rect width="512" height="512" rx="112" fill="url(#g)"/>' +
+                    '<rect x="224" y="128" width="64" height="256" rx="24" fill="#ffffff"/>' +
+                    '<rect x="128" y="224" width="256" height="64" rx="24" fill="#ffffff"/>' +
+                    '</svg>'
+                );
+                const iconUrl = `data:image/svg+xml,${svgIcon}`;
+                const manifestData = {
+                    name: 'صيدلية الآن - أدوية مستوردة أصلية',
+                    short_name: 'صيدلية الآن',
+                    description: 'تطبيق صيدلية الآن للأدوية المستوردة الأصلية والتواصل المباشر عبر تلجرام @pharmacy_now',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#ecfdf5',
+                    theme_color: '#059669',
+                    lang: 'ar',
+                    dir: 'rtl',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+                const oldUrl = link.getAttribute('href');
+                if (oldUrl && oldUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(oldUrl);
+                }
+                link.setAttribute('href', URL.createObjectURL(blob));
+            } catch (e) {}
+        })();
+
+        // تسجيل Service Worker ديناميكي عبر Blob URL في السياقات الآمنة للعمل أوفلاين
+        (function registerDynamicServiceWorker() {
+            try {
+                if (!('serviceWorker' in navigator)) return;
+                const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                if (!isSecure) return;
+
+                const swCode = `
+                    const CACHE_NAME = 'pharmacy-now-v1';
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
+                        );
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(
+                            caches.keys().then((keys) => Promise.all(
+                                keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                            ))
+                        );
+                        self.clients.claim();
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(
+                            fetch(event.request)
+                                .then((response) => {
+                                    const copy = response.clone();
+                                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                                    return response;
+                                })
+                                .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./')))
+                        );
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl, { scope: './' })
+                    .then(() => {
+                        setTimeout(() => URL.revokeObjectURL(swUrl), 10000);
+                    })
+                    .catch(() => {});
+            } catch (e) {}
+        })();
+
+        // ثوابت التطبيق
+        const TELEGRAM_USERNAME = 'pharmacy_now';
+        const SYP_CONVERSION_FACTOR = 14000; // معامل تحويل داخلي ثابت لعرض الأسعار بالليرة السورية
+
+        // حالة التطبيق
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let cart = [];
+        let rxFileName = '';
+        let deferredInstallPrompt = null;
+        let toastTimer = null;
+
+        // التصنيفات
+        const categories = [
+            { id: 'all', label: 'الكل (42)' },
+            { id: 'general', label: 'الأدوية العامة والأساسية' },
+            { id: 'specialty', label: 'أدوية تخصصية وحليب' },
+            { id: 'preparations', label: 'مستحضرات وعلاجات عامة' }
+        ];
+
+        // القائمة الرسمية الكاملة (42 صنفاً من مستودع الحكمة)
+        const products = [
+            { id: 1, name: 'يورو فير', country: 'أوروبا', expiry: '08/2029', category: 'general', priceUSD: 3.94 },
+            { id: 2, name: 'دافلون 1000', country: 'فرنسا', expiry: '09/2029', category: 'general', priceUSD: 6.89 },
+            { id: 3, name: 'اومنيك 100 مل', country: 'هولندا / أوروبا', expiry: '10/2029', category: 'general', priceUSD: 13.29 },
+            { id: 4, name: 'دوفاستون 60 قرص', country: 'هولندا', expiry: '05/2028', category: 'general', priceUSD: 9.85 },
+            { id: 5, name: 'مغنيسيوم بي 6', country: 'فرنسا', expiry: '07/2028', category: 'general', priceUSD: 3.94 },
+            { id: 6, name: 'ايمران 50 ملغ', country: 'ألمانيا / بريطانيا', expiry: '09/2028', category: 'general', priceUSD: 7.63 },
+            { id: 7, name: 'يورو دي', country: 'أوروبا', expiry: '02/2029', category: 'general', priceUSD: 5.41 },
+            { id: 8, name: 'بيرفكتيل', country: 'بريطانيا', expiry: '03/2029', category: 'general', priceUSD: 7.88 },
+            { id: 9, name: 'بندول كولد اند فلو الاصفر', country: 'بريطانيا / إيرلندا', expiry: '04/2029', category: 'general', priceUSD: 2.46 },
+            { id: 10, name: 'مونجارو 2.5 الاصلي', country: 'أمريكا / أوروبا', expiry: '05/2029', category: 'general', priceUSD: 246.14 },
+            { id: 11, name: 'كولد فلو 123', country: 'الأردن / مستورد', expiry: '06/2029', category: 'general', priceUSD: 2.95 },
+            { id: 12, name: 'بروكين 100 حبه', country: 'مستورد', expiry: '07/2029', category: 'general', priceUSD: 14.77 },
+            { id: 13, name: 'بروجراف 1 ملغ 50 حبه', country: 'إيرلندا / اليابان', expiry: '08/2029', category: 'general', priceUSD: 11.81 },
+            { id: 14, name: 'ويل ومن 30 حبه', country: 'بريطانيا', expiry: '09/2028', category: 'general', priceUSD: 7.88 },
+
+            { id: 15, name: 'مستينون 60 مل 20 حبه', country: 'سويسرا / أوروبا', expiry: '10/2029', category: 'specialty', priceUSD: 19.69 },
+            { id: 16, name: 'فاسلودكس 250 ملغ 5 مل', country: 'بريطانيا / أوروبا', expiry: '05/2028', category: 'specialty', priceUSD: 241.21 },
+            { id: 17, name: 'البومين 50 مل', country: 'أوروبا / سويسرا', expiry: '07/2028', category: 'specialty', priceUSD: 17.72 },
+            { id: 18, name: 'حليب نان سويسري', country: 'سويسرا', expiry: '09/2028', category: 'specialty', priceUSD: 71.87 },
+            { id: 19, name: 'كيكوز', country: 'فرنسا / سويسرا', expiry: '07/2028', category: 'specialty', priceUSD: 118.15 },
+            { id: 20, name: 'بيبي ليه', country: 'فرنسا / أوروبا', expiry: '09/2028', category: 'specialty', priceUSD: 44.30 },
+            { id: 21, name: 'سيبريلاك 125 ملغ', country: 'مستورد', expiry: '04/2029', category: 'specialty', priceUSD: 37.41 },
+            { id: 22, name: 'فيمارا 2.5 ملغ 30 حبه', country: 'سويسرا', expiry: '05/2029', category: 'specialty', priceUSD: 27.57 },
+            { id: 23, name: 'كلكسان 80', country: 'فرنسا', expiry: '06/2029', category: 'specialty', priceUSD: 4.92 },
+            { id: 24, name: 'نور فاسك 90 حبه', country: 'أمريكا / أوروبا', expiry: '07/2029', category: 'specialty', priceUSD: 5.91 },
+            { id: 25, name: 'ماشبرا هندي 100', country: 'الهند', expiry: '08/2029', category: 'specialty', priceUSD: 31.51 },
+            { id: 26, name: 'دوفالاك', country: 'هولندا', expiry: '09/2029', category: 'specialty', priceUSD: 3.94 },
+            { id: 27, name: 'لانتوس انسولين', country: 'ألمانيا / فرنسا', expiry: '10/2029', category: 'specialty', priceUSD: 16.74 },
+            { id: 28, name: 'ابتروكس 100', country: 'ألمانيا', expiry: '05/2028', category: 'specialty', priceUSD: 2.95 },
+
+            { id: 29, name: 'ايثروكس 50', country: 'ألمانيا', expiry: '07/2028', category: 'preparations', priceUSD: 2.46 },
+            { id: 30, name: 'رايسمك', country: 'باكستان', expiry: '09/2028', category: 'preparations', priceUSD: 1.02 },
+            { id: 31, name: 'ديفين بي 12', country: 'مستورد', expiry: '02/2029', category: 'preparations', priceUSD: 6.39 },
+            { id: 32, name: 'فيروغلوبين', country: 'بريطانيا', expiry: '03/2029', category: 'preparations', priceUSD: 5.91 },
+            { id: 33, name: 'سيبروفيتتا لبناني', country: 'لبنان', expiry: '04/2029', category: 'preparations', priceUSD: 2.46 },
+            { id: 34, name: 'دافلون 500', country: 'فرنسا', expiry: '05/2029', category: 'preparations', priceUSD: 4.92 },
+            { id: 35, name: 'كليكسان 40', country: 'فرنسا', expiry: '06/2029', category: 'preparations', priceUSD: 2.46 },
+            { id: 36, name: 'كليكسان 60', country: 'فرنسا', expiry: '07/2029', category: 'preparations', priceUSD: 2.95 },
+            { id: 37, name: 'ديان 35', country: 'ألمانيا', expiry: '08/2029', category: 'preparations', priceUSD: 2.95 },
+            { id: 38, name: 'بيرفينكس 200', country: 'الهند', expiry: '09/2029', category: 'preparations', priceUSD: 7.88 },
+            { id: 39, name: 'ياسمين', country: 'ألمانيا', expiry: '10/2029', category: 'preparations', priceUSD: 4.43 },
+            { id: 40, name: 'فوار', country: 'مستورد', expiry: '05/2028', category: 'preparations', priceUSD: 1.47 },
+            { id: 41, name: 'بندول اكسترا 24 حبه', country: 'بريطانيا / إيرلندا', expiry: '07/2027', category: 'preparations', priceUSD: 2.21 },
+            { id: 42, name: 'ربليف', country: 'الهند', expiry: '09/2028', category: 'preparations', priceUSD: 0.84 }
+        ];
+
+        // تحويل وتنسيق السعر بالليرة السورية
+        function toSYP(priceUSD) {
+            return Math.round((Number(priceUSD) || 0) * SYP_CONVERSION_FACTOR);
+        }
+
+        function formatSYP(priceUSD) {
+            return `${toSYP(priceUSD).toLocaleString('en-US')} ل.س`;
+        }
+
+        function getCategoryLabel(categoryId) {
+            if (categoryId === 'general') return 'الأدوية العامة والأساسية';
+            if (categoryId === 'specialty') return 'أدوية تخصصية وحليب';
+            return 'مستحضرات وعلاجات عامة';
+        }
+
+        // عرض التصنيفات
+        function renderCategories() {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat.id === activeCategory;
+                const cls = isActive
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-emerald-100 hover:border-emerald-300';
+                return `<button type="button" onclick="selectCategory('${cat.id}')" class="shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${cls}">${cat.label}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(categoryId) {
+            activeCategory = categoryId;
+            renderCategories();
+            renderProducts();
+        }
+
+        // البحث
+        function handleSearch(val) {
+            searchQuery = (val || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !searchQuery);
+            }
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            handleSearch('');
+        }
+
+        // عرض المنتجات
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const counter = document.getElementById('results-count');
+            if (!grid) return;
+
+            const filtered = products.filter(item => {
+                const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+                const matchesQuery = !searchQuery ||
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    item.country.toLowerCase().includes(searchQuery) ||
+                    getCategoryLabel(item.category).toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (counter) {
+                counter.textContent = `عرض ${filtered.length} من أصل ${products.length} صنف`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-2">
+                        <p class="text-sm font-bold text-slate-700">لا توجد أصناف مطابقة لبحثك</p>
+                        <button type="button" onclick="clearSearch(); selectCategory('all');" class="text-xs font-bold text-emerald-700 underline">عرض جميع الأصناف</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl border border-emerald-100/90 hover:border-emerald-300 p-4 shadow-sm flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-100">
+                                ${getCategoryLabel(item.category)}
+                            </span>
+                            <span class="text-[11px] font-extrabold text-slate-400">#${item.id}</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-emerald-950 leading-snug">${item.name}</h3>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                            <span class="bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-xl font-semibold">المنشأ: ${item.country}</span>
+                            <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-xl font-semibold">الانتهاء: ${item.expiry}</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-semibold">السعر</p>
+                            <p class="text-sm sm:text-base font-extrabold text-emerald-700">${formatSYP(item.priceUSD)}</p>
+                        </div>
+                        <button type="button" onclick="addToCart(${item.id})" class="bg-gradient-to-l from-emerald-600 to-sky-600 hover:opacity-95 text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-sm transition active:scale-95">
+                            إضافة للسلة
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // إدارة السلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(c => c.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            showToast('تم إفراغ السلة');
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((acc, c) => acc + c.qty, 0);
+            if (badge) {
+                badge.textContent = String(totalQty);
+                badge.classList.toggle('hidden', totalQty === 0);
+            }
+
+            if (!container) return;
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-sm text-slate-500 text-center py-8">السلة فارغة حالياً. أضف الأدوية من القائمة.</p>';
+                if (summary) summary.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.add('hidden');
+                return;
+            }
+
+            if (summary) summary.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+
+            let totalSYP = 0;
+            container.innerHTML = cart.map(entry => {
+                const product = products.find(p => p.id === entry.id);
+                if (!product) return '';
+                const lineSYP = toSYP(product.priceUSD) * entry.qty;
+                totalSYP += lineSYP;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold text-emerald-950 truncate">${product.name}</p>
+                            <p class="text-xs text-slate-500">${product.country} • ${lineSYP.toLocaleString('en-US')} ل.س</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="updateQty(${product.id}, -1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-extrabold text-slate-700">-</button>
+                            <span class="text-sm font-extrabold w-6 text-center">${entry.qty}</span>
+                            <button type="button" onclick="updateQty(${product.id}, 1)" class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (totalEl) {
+                totalEl.textContent = `${totalSYP.toLocaleString('en-US')} ل.س`;
+            }
+        }
+
+        // بناء رسالة الطلب وإرسالها عبر تلجرام
+        function buildOrderMessage() {
+            let totalSYP = 0;
+            const lines = ['مرحباً صيدلية الآن (@pharmacy_now)، أود طلب الأصناف التالية:', ''];
+            cart.forEach((entry, idx) => {
+                const product = products.find(p => p.id === entry.id);
+                if (!product) return;
+                const lineSYP = toSYP(product.priceUSD) * entry.qty;
+                totalSYP += lineSYP;
+                lines.push(`${idx + 1}. ${product.name} × ${entry.qty} — ${lineSYP.toLocaleString('en-US')} ل.س`);
+            });
+            lines.push('', `الإجمالي التقريبي: ${totalSYP.toLocaleString('en-US')} ل.س`);
+            return lines.join('\n');
+        }
+
+        function checkoutViaTelegram() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة');
+                return;
+            }
+            openTelegramModal(buildOrderMessage());
+        }
+
+        // رفع الوصفة الطبية
+        function handleRxFileChange(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            rxFileName = file.name || 'وصفة_طبية';
+            const img = document.getElementById('rx-preview-img');
+            const placeholder = document.getElementById('rx-placeholder');
+            try {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (img && e.target && e.target.result) {
+                        img.src = e.target.result;
+                        img.classList.remove('hidden');
+                    }
+                    if (placeholder) placeholder.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } catch (e) {
+                showToast('تم اختيار الملف: ' + rxFileName);
+            }
+        }
+
+        function submitPrescription() {
+            const notesEl = document.getElementById('rx-notes');
+            const notes = notesEl ? notesEl.value.trim() : '';
+            const lines = [
+                'مرحباً صيدلية الآن (@pharmacy_now)، أود إرسال وصفة طبية.',
+                rxFileName ? `ملف الوصفة: ${rxFileName}` : 'يرجى إرفاق صورة الوصفة في المحادثة.',
+                notes ? `ملاحظات: ${notes}` : ''
+            ].filter(Boolean);
+            openTelegramModal(lines.join('\n'));
+        }
+
+        // النسخ الآمن وفتح نافذة تلجرام
+        function copyToClipboardSafe(text) {
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(text).catch(function() {});
+                }
+            } catch (e) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+
+        function openTelegramModal(message) {
+            const msg = String(message || 'مرحباً صيدلية الآن');
+            copyToClipboardSafe(msg);
+
+            const preview = document.getElementById('tg-message-preview');
+            const link = document.getElementById('tg-open-link-btn');
+            const modal = document.getElementById('tg-confirm-modal');
+
+            if (preview) preview.textContent = msg;
+            if (link) {
+                link.href = `https://t.me/${TELEGRAM_USERNAME}`;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            }
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeTelegramModal() {
+            const modal = document.getElementById('tg-confirm-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // التبديل بين التبويبات
+        function switchTab(tab) {
+            const views = {
+                home: document.getElementById('view-home'),
+                rx: document.getElementById('view-rx'),
+                cart: document.getElementById('view-cart')
+            };
+            const navs = {
+                home: document.getElementById('nav-home'),
+                rx: document.getElementById('nav-rx'),
+                cart: document.getElementById('nav-cart')
+            };
+
+            Object.keys(views).forEach(key => {
+                if (views[key]) views[key].classList.toggle('hidden', key !== tab);
+                if (navs[key]) {
+                    if (key === tab) {
+                        navs[key].className = 'relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-emerald-700 bg-emerald-50 font-extrabold text-xs transition';
+                    } else {
+                        navs[key].className = 'relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-600 hover:bg-slate-50 font-bold text-xs transition';
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تثبيت PWA
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const headerBtn = document.getElementById('header-install-btn');
+            if (headerBtn) headerBtn.classList.add('ring-2', 'ring-emerald-300');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const lbl = document.getElementById('header-install-label');
+            if (lbl) lbl.textContent = 'مثبّت';
+            const banner = document.getElementById('install-banner');
+            if (banner) banner.remove();
+            showToast('تم تثبيت تطبيق صيدلية الآن بنجاح');
+        });
+
+        function triggerInstall() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                showToast('التطبيق مثبّت بالفعل على جهازك');
+                return;
+            }
+            if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === 'function') {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.finally(() => {
+                    deferredInstallPrompt = null;
+                });
+                return;
+            }
+            openInstallModal();
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event && event.target && event.target.id === modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) modal.classList.add('hidden');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const label = document.getElementById('toast-message');
+            if (!toast || !label) return;
+            label.textContent = String(message || '');
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // تشغيل التطبيق
+        window.addEventListener('DOMContentLoaded', () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const lbl = document.getElementById('header-install-label');
+                if (lbl) lbl.textContent = 'مثبّت';
+                const banner = document.getElementById('install-banner');
+                if (banner) banner.remove();
+            }
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
